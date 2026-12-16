@@ -1,0 +1,88 @@
+{
+  "name": "claude-guard",
+  "productName": "Claude 防封助手",
+  "version": "1.0.0",
+  "description": "Claude 防封助手 — 一键清理 Claude 使用痕迹 · 环境检测 · 防封保护",
+  "main": "electron/main.cjs",
+  "author": "Claude Guard",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "electron": "electron .",
+    "dist:mac": "npm run build && electron-builder --mac dmg zip",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "test:e2e": "electron scripts/e2e-test.cjs"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "electron": "44.10.2",
+    "electron-builder": "^26.0.12",
+    "element-plus": "^2.14.9",
+    "vite": "^5.4.21",
+    "vue": "^3.5.13"
+  },
+  "build": {
+    "appId": "com.claudeguard.app",
+    "productName": "Claude 防封助手",
+    "artifactName": "ClaudeGuard-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": null,
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "用于弹出管理员授权窗口以刷新 DNS 缓存"
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "afterPack": "scripts/afterPack.cjs"
+  }
+}
